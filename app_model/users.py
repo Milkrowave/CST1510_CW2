@@ -68,12 +68,18 @@ def RegisterUser(conn, username, password):
     if username == "," in username: # checks if username contains a comma
         return False, "Username cannot contain a comma."
     if username == "" :  # checks if the username is left blank
-        return False, "Username cannot be empty."
-    if any(char == " " for char in username):
+        return False, "Username cannot be empty." 
+    if len(username) > 16: # Checks if the length of the username is greater than 16
+        return False, "Username character limit exceeded."
+    if not username.isalnum(): # Checks if username has symbols
+        return False, "Username cannot contain symbols"
+    if len(username) < 3: # Checks if the length of the username is less than 3
+        return False, "Username minimum number of characters not reached"
+    if any(char == " " for char in username): # Checks if username has spaces
         return False, "Username cannot contain spaces"
     if len(password) < 8: # checks if the length of the password is less than 8 characters
         return False, "Password must contain at least 8 characters."
-    if password.isalnum(): # checks if the password has symbols
+    if password.isalnum(): # checks if the password has no symbols
             return False, "Password must contain at least one symbol."
     if not any(char.isupper() for char in password): # checks if the password has uppercases
             return False, "Password must contain at least one uppercase."
@@ -89,7 +95,7 @@ def RegisterUser(conn, username, password):
 def login(conn, username, password,):
     """logs a user using by comparing credentials entered against the database"""
     user = GetUser(conn, username.strip())
-    if user is not None and CheckPassword(password, user[2]): # checks if user exists and if password for that user has been properly entered
+    if user is not None and CheckPassword(password, user[2].strip()): # checks if user exists and if password for that user has been properly entered
         return True, "Welcome back!"
     return False, "Wrong credentials!"
 
