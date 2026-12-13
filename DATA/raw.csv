@@ -1,4 +1,4 @@
-country,continent,flag,population,tests,cases,deaths,recovered,active,cases/million,deaths/million,tests/million
+country,continent,flag,population,tests,cases,deaths,recovered,active,casesPerMillion,deathsPerMillion,testsPerMillion
 Afghanistan,Asia,https://disease.sh/assets/img/flags/af.png,40754388,1390730,234174,7996,211080,15098,5746,196,34125
 Albania,Europe,https://disease.sh/assets/img/flags/al.png,2866374,1941032,334863,3605,330233,1025,116825,1258,677173
 Algeria,Africa,https://disease.sh/assets/img/flags/dz.png,45350148,230960,272010,6881,183061,82068,5998,152,5093

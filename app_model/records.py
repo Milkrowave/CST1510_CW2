@@ -57,7 +57,7 @@ def UpdateRecord(conn, row_id, column, value):
     cur = conn.cursor()
     cur.execute(f"UPDATE {Table} SET {column} = ? WHERE rowid = ?", (value, row_id)) # updates the value of a field in the column of choice, the row to be changed is selected by its id 
     conn.commit()
-    return cur.rowcount() # returns a count of updated rows
+    return cur.rowcount # returns a count of updated rows
 
 
 def DeleteRecord(conn, row_id):
@@ -65,4 +65,4 @@ def DeleteRecord(conn, row_id):
     cur = conn.cursor()
     cur.execute(f"DELETE FROM {Table} WHERE rowid = ?", (row_id,)) # deletes a row from the database specified by its id
     conn.commit()
-    return cur.rowcount() # returns a count of rows deleted
+    return cur.rowcount # returns a count of rows deleted

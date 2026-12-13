@@ -29,9 +29,24 @@ def AddUser(conn, username, HashedPassword, role="user"):
     ) # execute function executes the SQL command passed
     conn.commit() # Saves the changes made to the database
 
+def EnableTwoFactor(conn, secret, username):
+    cur = conn.cursor()
+    cur.execute(
+        "UPDATE users SET otp_secret = ?, is_2fa = ? WHERE username = ?",
+        (secret, 1, username),
+    )
+    conn.commit()
+
+def DisableTwoFactor(conn, username):
+    cur = conn.cursor()
+    cur.execute(
+        "UPDATE users SET otp_secret = NULL, is_2fa = 0 WHERE username = ?", (username,)
+    )
+    conn.commit()
+
 
 def GetUser(conn, username):
-    """selects a user's id, username, password_hash and role from the database, or None if data is missing."""
+    """selects all the data for a user, or None if data is missing."""
     cur = conn.cursor()
     cur.execute("SELECT * FROM users WHERE username = ?", (username,)) # Selects all fields from the row with the corresponding username 
     return cur.fetchone() # fetchone returns the next row in the database as a tuple from the query's result

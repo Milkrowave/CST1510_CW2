@@ -62,3 +62,11 @@ WorldMap = px.choropleth(
 
 
 st.plotly_chart(WorldMap, use_container_width = True)
+
+PieChart = px.pie(df.groupby("continent")[value].sum().reset_index(),
+                  title=f"{value} by continent",
+                  hover_name="continent",
+                  values=value,
+                  hover_data=value)
+
+st.plotly_chart(PieChart, use_container_width = True)                  

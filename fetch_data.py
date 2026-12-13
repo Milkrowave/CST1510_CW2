@@ -8,11 +8,11 @@ URL = "https://disease.sh/v3/covid-19/countries"
 PARAMS = {}
 
 RENAME = {
-    "casesPerOneMillion" : "cases/million",
-    "deathsPerOneMillion" : "deaths/million",
-    "testsPerOneMillion" : "tests/million",
+    "casesPerOneMillion" : "casesPerMillion",
+    "deathsPerOneMillion" : "deathsPerMillion",
+    "testsPerOneMillion" : "testsPerMillion",
 } # Simplifies the names of the columns from the data obtained
-KEEP = ["country", "continent", "flag" , "population", "tests", "cases", "deaths", "recovered", "active", "cases/million", "deaths/million", "tests/million"] # columns to be kept
+KEEP = ["country", "continent", "flag" , "population", "tests", "cases", "deaths", "recovered", "active", "casesPerMillion", "deathsPerMillion", "testsPerMillion"] # columns to be kept
 MUST_HAVE = ["country"] # values in this column must be assigned
 RECORDS_KEY = []
 RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"

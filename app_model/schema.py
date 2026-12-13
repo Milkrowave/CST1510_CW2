@@ -9,4 +9,13 @@ def CreateUserTable(conn):
             role          TEXT DEFAULT 'user'
         )
     """)
+    cur.execute("PRAGMA table_info(users)")
+    columns = [column[1] for column in cur.fetchall()]
+
+    if "otp_secret" not in columns:
+        cur.execute("ALTER TABLE users ADD COLUMN otp_secret TEXT DEFAULT NULL")
+
+    if "is_2fa" not in columns:
+        cur.execute("ALTER TABLE users ADD COLUMN is_2fa INTEGER DEFAULT 0")
+        
     conn.commit()
