@@ -128,5 +128,5 @@ Built for **CST1510**, Middlesex University.
 
 - **Data:** [disease.sh](https://disease.sh/)
 - **Libraries:** [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/), [requests](https://requests.readthedocs.io/en/latest/), [openai](https://github.com/openai/openai-python), [plotly](https://plotly.com/python/),
-[pyotp](https://pyauth.github.io/pyotp/), [qrcode](https://pypi.org/project/qrcode/)
+[pyotp](https://pyauth.github.io/pyotp/), [qrcode](https://pypi.org/project/qrcode/), [subprocess](https://docs.python.org/3/library/subprocess.html), [sys](https://docs.python.org/3/library/sys.html)
 - **Generative AI:** *used to assist debugging and to find libraries with functions relevant to added features*
