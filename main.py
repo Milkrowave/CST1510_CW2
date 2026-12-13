@@ -1,5 +1,6 @@
 import streamlit as st
-
+import subprocess
+import sys
 import pyotp
 import qrcode as qr
 
@@ -8,7 +9,7 @@ from app_model.schema import CreateUserTable
 from app_model.users import GetUser, login, RegisterUser, DeleteUser, EnableTwoFactor, DisableTwoFactor
 from app_model.session import LoginStatus, logout, InitSession
 
-
+subprocess.run([sys.executable,"load_data.py"], check = True)
 
 st.set_page_config(page_title="CST1510 Data App", layout="wide")
 InitSession()
