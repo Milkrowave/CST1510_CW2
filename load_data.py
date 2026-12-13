@@ -5,7 +5,7 @@ from app_model.records import CountRecords, LoadData
 from app_model.schema import CreateUserTable
 from app_model.users import MigrateUsersFile
 
-DATA_FOLDER = Path(__file__).resolve().parent / "DATA"
+DATA_FOLDER = Path(__file__).parent / "DATA"
 
 if __name__ == "__main__":
     conn = ConnectDatabase()
