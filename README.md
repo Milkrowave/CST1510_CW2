@@ -30,7 +30,7 @@ The app helps find patterns in covid cases in a geographical manner.
 - **Dashboard page** – graphical representation of data built with streamlit and plotly 
 - **AI chat page** – ask questions about the data using *groq AI*
 - **Manage page** – allows modifications to the dataframe contents, restricted to those with permission
-- **External data** – fetched and loaded automatically from *(API / CSV / web)*
+- **External data** – fetched and loaded automatically from *API*
 
 ## Tech Stack
 
