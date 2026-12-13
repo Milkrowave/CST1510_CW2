@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Live App](https://your-app.streamlit.app) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/Milkrowave/CST1510_CW2/issues)
+[Live App](https://cst1510cw2.streamlit.app/) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/Milkrowave/CST1510_CW2/issues)
 
 <img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
