@@ -11,7 +11,7 @@ if __name__ == "__main__":
     conn = ConnectDatabase()
     CreateUserTable(conn)
 
-    csv_file = DATA_FOLDER / "raw.csv"
+    csv_file = "DATA/raw.csv"
     if csv_file.exists(): # checks if the csv file path exists
         LoadData(conn, csv_file)
         print(f"Loaded {CountRecords(conn)} rows into the records table.")
