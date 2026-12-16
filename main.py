@@ -153,6 +153,7 @@ def Login():
                     st.error(message)
 
 if SS.LoggedIn:
+    LoadData()
     Access()
 else:
     Login()
