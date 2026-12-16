@@ -16,7 +16,7 @@ def LoadData():
 
 st.set_page_config(page_title="CST1510 Data App", layout="wide")
 InitSession()
-    
+LoadData()
 SS = st.session_state
 
 if "Delete" not in SS:
@@ -153,7 +153,6 @@ def Login():
                     st.error(message)
 
 if SS.LoggedIn:
-    LoadData()
     Access()
 else:
     Login()
