@@ -70,17 +70,17 @@ if GetUser(conn, st.session_state.Username)[3] == "Admin":
             col2.write(GetAllUsers(conn)[i][1])
             col3.write(GetAllUsers(conn)[i][3])
             names.append(GetAllUsers(conn)[i][1])
-    c1,c2 = st.columns(2)
-    User = st.selectbox("User to edit:", options=names)
-    Role = st.selectbox("Role: ", ["user","Admin"])
-    with c1:
-        if st.button(":red[Delete]"):
-            DeleteUser(conn,User)
-            st.rerun()
-    with c2:
-        if st.button(":green[Give role]"):
-            UpdateRole(conn,User,Role)
-            st.rerun()
+        c1,c2 = st.columns(2)
+        User = st.selectbox("User to edit:", options=names)
+        Role = st.selectbox("Role: ", ["user","Admin"])
+        with c1:
+            if st.button(":red[Delete]"):
+                DeleteUser(conn,User)
+                st.rerun()
+        with c2:
+            if st.button(":green[Give role]"):
+                UpdateRole(conn,User,Role)
+                st.rerun()
 else:
     st.warning("This page is restricted to :red[ADMINISTRATORS] only")
 conn.close()
